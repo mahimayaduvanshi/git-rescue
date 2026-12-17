@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Git Rescue — Fix Git in 3 Taps</title>
+    <meta
+      name="description"
+      content="Emergency Git recovery tool: pick what happened, answer two questions, and get the safest command in 3 taps."
+    />
+    <meta property="og:title" content="Git Rescue — Fix Git in 3 Taps" />
+    <meta
+      property="og:description"
+      content="Emergency Git recovery tool: pick what happened, answer two questions, and get the safest command in 3 taps."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23FF4D00'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='ui-monospace,SFMono-Regular,Menlo,monospace' font-size='14' font-weight='700' letter-spacing='-0.5' fill='%23FFFFFF'%3EGR%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand">GIT RESCUE®</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#quiz" class="nav-link" data-nav-quiz>Fix It</a>
+          <a href="#commands" class="nav-link">All Commands</a>
+          <a href="#rules" class="nav-link">Rules</a>
+          <a
+            href="https://github.com/mahimayaduvanshi"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-link"
+          >GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container">
+          <p class="section-label reveal reveal-1">A TOOL FOR WHEN GIT GOES WRONG</p>
+          <h1 class="hero-title reveal reveal-2">Messed up Git? Fix it in 3 taps.</h1>
+          <p class="hero-sub reveal reveal-3">
+            Pick what happened. Answer two questions. Get the safest command — no recloning, no panic.
+          </p>
+          <div class="hero-actions reveal reveal-4">
+            <button type="button" class="btn-primary" id="hero-fix-btn">
+              <span>FIX MY GIT</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="btn-secondary" id="hero-browse-btn">
+              Browse 100 commands
+            </button>
+          </div>
+          <div class="stats-strip reveal reveal-4" aria-label="Tool summary">
+            <span class="stat-item">100 COMMANDS</span>
+            <span class="stat-item">19 PANIC SCENARIOS</span>
+            <span class="stat-item">3 TAPS TO FIX</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panics-section" aria-labelledby="panics-label">
+        <div class="container">
+          <p class="section-label" id="panics-label">QUICK EJECT / COMMON PANICS</p>
+          <div class="hairline-grid-2" id="panics-grid"></div>
+        </div>
+      </section>
+
+      <section class="quiz-section" id="quiz" aria-labelledby="quiz-label">
+        <div class="container">
+          <div class="quiz-header">
+            <p class="section-label" id="quiz-label">01 / WHAT HAPPENED?</p>
+            <h2 class="quiz-heading">Diagnostic Decision Flow</h2>
+            <p class="quiz-sub">Pick the problem area below to isolate the safest Git command.</p>
+          </div>
+
+          <div class="quiz-topbar" id="quiz-topbar" hidden>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="quiz-controls-row">
+              <div class="breadcrumb" id="quiz-breadcrumb"></div>
+              <div class="quiz-nav-actions">
+                <button type="button" class="btn-paper" id="quiz-back-btn">← Back</button>
+                <button type="button" class="btn-paper" id="quiz-reset-btn">Start Over</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="quiz-stage" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="commands-section" id="commands" aria-labelledby="commands-label">
+        <div class="container">
+          <p class="section-label" id="commands-label">02 / FULL REFERENCE — 100 COMMANDS</p>
+          <div class="commands-top">
+            <h2 class="section-title">All Recovery Commands</h2>
+            <span class="result-count" id="commands-count">Showing 10 of 100</span>
+          </div>
+
+          <div class="search-wrap">
+            <input
+              type="search"
+              id="command-search"
+              class="search-input"
+              placeholder="Filter commands by keyword, error, or action..."
+              aria-label="Filter commands by keyword, error, or action"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <div class="search-right-hint">
+              <button type="button" class="btn-clear-search" id="clear-search-btn" hidden>Clear</button>
+              <span class="kbd-slash" id="slash-hint" aria-hidden="true">/</span>
+            </div>
+          </div>
+
+          <div class="category-filters" id="category-filters" role="group" aria-label="Filter commands by category"></div>
+
+          <div id="commands-container"></div>
+        </div>
+      </section>
+
+      <section class="rules-section" id="rules" aria-labelledby="rules-label">
+        <div class="container">
+          <div class="rules-header">
+            <p class="section-label" id="rules-label">03 / SURVIVAL RULES</p>
+            <h2 class="section-title">Four Habits That Prevent Panic</h2>
+          </div>
+
+          <div class="hairline-grid-2">
+            <article class="rule-card">
+              <p class="rule-num">01</p>
+              <h3 class="rule-title">Never <code>reset --hard</code> on shared branches</h3>
+              <p class="rule-desc">
+                Use <code>git revert</code> once code is pushed so you don't break teammates' history.
+              </p>
+            </article>
+            <article class="rule-card">
+              <p class="rule-num">02</p>
+              <h3 class="rule-title">Never force-push <code>main</code></h3>
+              <p class="rule-desc">
+                If you must overwrite a solo branch, use <code>--force-with-lease</code> instead of <code>--force</code>.
+              </p>
+            </article>
+            <article class="rule-card">
+              <p class="rule-num">03</p>
+              <h3 class="rule-title">Commit small and check <code>git status</code></h3>
+              <p class="rule-desc">
+                Small commits are trivial to revert; checking status before destructive commands prevents data loss.
+              </p>
+            </article>
+            <article class="rule-card">
+              <p class="rule-num">04</p>
+              <h3 class="rule-title">Abort is always safe</h3>
+              <p class="rule-desc">
+                Stuck in a merge, rebase, or cherry-pick? <code>--abort</code> returns your repo to how it was before you started.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Built by Mahima Yaduvanshi — For devs who panic, then fix it.</span>
+        <a
+          href="https://github.com/mahimayaduvanshi"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link"
+        >GitHub ↗</a>
+      </div>
+    </footer>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
